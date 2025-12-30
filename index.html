@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>نموذج تسجيل مركز تحفيظ قرآن</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Tahoma", Arial;
+            background: linear-gradient(
+                rgba(0, 60, 30, 0.75),
+                rgba(0, 60, 30, 0.75)
+            ),
+            url("https://images.unsplash.com/photo-1584551246679-0daf3d275d0f");
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.95);
+            width: 90%;
+            max-width: 500px;
+            padding: 25px;
+            border-radius: 10px;
+            border-top: 6px solid #b89b5e; /* ذهبي */
+        }
+
+        h2 {
+            text-align: center;
+            color: #0b3d2e; /* أخضر غامق */
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;     /* مسافة من العنصر اللي قبله */
+			margin-bottom: 6px;  /* مسافة بين الـ label والـ input */
+            font-weight: bold;
+            color: #0b3d2e;
+        }
+
+        input,
+		select,
+		textarea {
+			width: 100%;
+			padding: 10px 12px;
+			box-sizing: border-box;   /* مهم جدًا */
+			border-radius: 8px;
+			border: 1px solid #ccc;
+			font-size: 15px;
+			height: 44px;             /* توحيد الارتفاع */
+			background-color: #fff;
+			margin-bottom: 6px;
+		}
+
+		/* إزالة الشكل الافتراضي للـ select */
+		select {
+			appearance: none;
+			-webkit-appearance: none;
+			-moz-appearance: none;
+			background-image: url("data:image/svg+xml;utf8,<svg fill='%230b3d2e' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+			background-repeat: no-repeat;
+			background-position: left 12px center;
+			padding-left: 40px; /* مساحة السهم */
+		}
+
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 10px;
+            background: #0b3d2e;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #b89b5e;
+            color: #000;
+        }
+
+        .success {
+            text-align: center;
+            color: green;
+            margin-top: 15px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>تسجيل دار تحفيظ القرآن</h2>
+
+    <form id="quranForm">
+        <label>الاسم</label>
+        <input type="text" name="name" required>
+
+        <label>السن</label>
+        <input type="number" name="age" required>
+
+        <label>النوع</label>
+        <select name="gender" required>
+            <option value="">اختر</option>
+            <option>ذكر</option>
+            <option>أنثى</option>
+        </select>
+
+        <label>عدد الأجزاء المحفوظة</label>
+        <input type="number" name="parts_saved">
+
+        <label>عدد الحلقات الشهرية</label>
+        <select name="monthly_sessions" required>
+            <option value="">اختر</option>
+            <option>4</option>
+            <option>8</option>
+            <option>12</option>
+            <option>16</option>
+        </select>
+
+        <label>البرنامج</label>
+        <select name="program" required>
+            <option value="">اختر</option>
+            <option>حفظ</option>
+            <option>حفظ بالتجويد</option>
+            <option>مراجعة الحفاظ</option>
+            <option>خاتمة إجازة</option>
+            <option>قراءات</option>
+        </select>
+
+        <label>المؤهل الدراسي</label>
+        <input type="text" name="education">
+
+        <label>محل الإقامة</label>
+        <input type="text" name="location">
+
+        <label>رقم الهاتف</label>
+        <input type="tel" name="phone" required>
+
+        <label>ملاحظات</label>
+        <textarea name="notes" rows="3"></textarea>
+
+        <button type="submit">إرسال البيانات</button>
+    </form>
+
+    <div class="success" id="successMsg">
+        تم حفظ البيانات بنجاح ✅
+    </div>
+</div>
+
+<script>
+    const form = document.getElementById("quranForm");
+    const successMsg = document.getElementById("successMsg");
+
+    form.addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const formData = new FormData(form);
+
+        fetch("PUT_YOUR_GOOGLE_SCRIPT_URL_HERE", {
+            method: "POST",
+            body: formData
+        })
+        .then(response => {
+            successMsg.style.display = "block";
+            form.reset();
+        })
+        .catch(error => {
+            alert("حدث خطأ أثناء الإرسال");
+        });
+    });
+</script>
+
+</body>
+</html>
